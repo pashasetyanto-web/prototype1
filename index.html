@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeggieBook — Mengenal Potongan Sayuran</title>
+<style>
+:root{
+  --cream:#fff6d9;--paper:#fff9e9;--green:#78952d;--deep:#40551f;
+  --orange:#efb54c;--red:#d95b49;--brown:#775039;--ink:#3f392d;
+  --pink:#e9a2a0;--line:#e6d9b8;--shadow:0 9px 0 rgba(91,73,38,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;
+ background-color:#f3e8c9;
+ background-image:radial-gradient(rgba(128,103,51,.12) .7px,transparent .7px);
+ background-size:5px 5px}
+button{font:inherit;cursor:pointer}
+.page{max-width:1080px;margin:22px auto;padding:18px}
+.book{position:relative;background:var(--paper);border:2px solid #e8d9ae;border-radius:9px 22px 22px 9px;
+ box-shadow:0 16px 40px rgba(77,59,26,.17);overflow:hidden}
+.book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;
+ background:repeating-linear-gradient(to bottom,transparent 0 27px,#8e8e80 28px 32px,transparent 33px 57px);
+ border-right:5px solid #ddd4bc;z-index:2;opacity:.85}
+.book-inner{padding:36px 34px 42px 54px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#788d3a;
+ text-transform:uppercase;letter-spacing:3px;font-size:.72rem;font-weight:800}
+.pill{border:1px solid #c7d29c;background:#f1f5df;color:#536d22;border-radius:30px;padding:7px 12px;letter-spacing:1px}
+.hero{text-align:center;padding:25px 10px 18px;position:relative}
+.kicker{color:#8a9a42;letter-spacing:5px;font-weight:700;font-size:clamp(.8rem,2vw,1.05rem)}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.92;letter-spacing:-2px;color:var(--green);margin:10px 0 7px;font-weight:1000}
+.subtitle{font-size:clamp(1rem,2.4vw,1.25rem);font-weight:800;color:#647c2b}
+.hero-art{height:220px;max-width:650px;margin:15px auto 0;position:relative}
+.pot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:310px;height:105px;background:#a9aec0;
+ border:7px solid #737b91;border-radius:18px 18px 55px 55px;box-shadow:inset 0 -12px rgba(83,88,111,.12)}
+.pot:before,.pot:after{content:"";position:absolute;top:22px;width:42px;height:40px;border:7px solid #737b91;border-radius:50%}
+.pot:before{left:-42px}.pot:after{right:-42px}
+.pot span{position:absolute;inset:20px 0 auto;text-align:center;color:#e7c18a;font-weight:1000;font-size:1.5rem;letter-spacing:2px;transform:rotate(-3deg)}
+.veggie{position:absolute;z-index:1;font-size:clamp(2.8rem,7vw,4.5rem);filter:drop-shadow(3px 4px 0 #fff) drop-shadow(4px 5px 0 #333)}
+.v1{left:14%;top:27px;transform:rotate(-18deg)}.v2{left:37%;top:0;transform:rotate(13deg)}
+.v3{right:13%;top:18px;transform:rotate(14deg)}.v4{right:30%;top:80px;transform:rotate(-18deg)}
+.v5{left:27%;top:90px;transform:rotate(14deg)}
+.hero-note{display:inline-block;background:#fff0c4;padding:9px 17px;border-radius:50px;transform:rotate(-1deg);font-weight:800;color:#8b652d}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:20px 0 26px}
+nav button,.btn{border:0;border-radius:999px;padding:11px 17px;font-weight:800;background:#e8edcf;color:#536d27;box-shadow:0 3px 0 #c6d09d;transition:.15s}
+nav button:hover,.btn:hover{transform:translateY(-2px)}
+nav button.active,.btn.primary{background:var(--green);color:white;box-shadow:0 3px 0 #536b22}
+section{scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:30px 0 14px}
+h2{margin:0;color:var(--deep);font-size:clamp(1.5rem,4vw,2rem)}
+.section-head p{margin:0;color:#8b7957;font-size:.9rem}
+.intro{background:#f8edca;border:2px dashed #d8c58f;border-radius:18px;padding:17px 19px;line-height:1.65}
+.intro strong{color:#607b2a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fffdf4;border:2px solid #eee2c5;border-radius:17px;padding:15px;box-shadow:var(--shadow);position:relative;transition:.18s}
+.card:hover{transform:translateY(-3px) rotate(-.3deg)}
+.card .art{height:115px;display:grid;place-items:center;background:#f8f0d8;border-radius:13px;margin-bottom:11px;font-size:4rem}
+.card h3{margin:0 0 6px;color:#647c2b;font-size:1.2rem}
+.card p{margin:0;font-size:.93rem;line-height:1.5}
+.card .tag{display:inline-block;margin-top:10px;background:#fce7d5;color:#a45b35;padding:5px 9px;border-radius:30px;font-size:.75rem;font-weight:800}
+.tip{margin-top:17px;padding:14px 16px;background:#edf1dc;border-left:6px solid #8ca449;border-radius:10px;line-height:1.55}
+.tip b{color:#506b24}
+.activity{margin-top:20px;background:#fff0d5;border:2px solid #f1d59a;border-radius:18px;padding:18px}
+.activity h3{margin:0 0 8px;color:#8b642b}
+.match-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.match-row button{border:2px solid #e0c98f;background:#fffaf0;color:#654e2c;border-radius:12px;padding:9px 12px;font-weight:700}
+.match-row button.selected{background:#78952d;color:#fff;border-color:#78952d}
+.match-row button.correct{background:#dcecc7;border-color:#83a34c;color:#3d5b1d}
+.match-row button.wrong{background:#f8d8d1;border-color:#d96b5a;color:#8b3329}
+#matchFeedback{font-weight:800;min-height:24px}
+.quiz-wrap{margin-top:34px;background:#edf0dc;border:2px solid #d4dfb1;border-radius:20px;padding:20px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:10px;background:#d7ddc0;border-radius:20px;overflow:hidden;margin:14px 0 20px}
+.progress span{display:block;height:100%;width:0;background:#78952d;transition:.25s}
+.question{font-size:1.12rem;font-weight:800;line-height:1.5;margin:12px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:#fffdf4;border:2px solid #dfe5c9;border-radius:13px;padding:13px;text-align:left;color:#494536;font-weight:700}
+.answer:hover{border-color:#8da34d}
+.answer.chosen{background:#e4edce;border-color:#78952d}
+.answer:disabled{cursor:default;opacity:1}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.small{font-size:.84rem;color:#756b55}
+.result{display:none;text-align:center;background:#fff8e7;border-radius:17px;padding:23px;margin-top:16px;border:2px dashed #d7bf7c}
+.result .score{font-size:3rem;color:#78952d;font-weight:1000}
+.result h3{color:#526c23;font-size:1.5rem;margin:5px}
+.review{text-align:left;margin-top:18px;display:grid;gap:8px}
+.review-item{padding:10px;border-radius:10px;background:#f4efd9;font-size:.9rem;line-height:1.45}
+footer{text-align:center;color:#8b7957;font-size:.82rem;padding:28px 5px 0}
+.hidden{display:none!important}
+@media(max-width:760px){.page{padding:8px;margin:5px auto}.book-inner{padding:25px 16px 30px 38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{height:190px}.pot{width:250px}.v1{left:5%}.v3{right:4%}.answers{grid-template-columns:1fr}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.card{display:grid;grid-template-columns:90px 1fr;column-gap:12px}.card .art{height:95px;grid-row:span 3;font-size:3rem;margin:0}.topline{letter-spacing:1px}.hero-art{height:165px}.pot{width:205px;height:88px}.pot span{font-size:1.1rem}.veggie{font-size:2.8rem}}
+</style>
+</head>
+<body>
+<div class="page">
+ <main class="book">
+  <div class="book-inner">
+   <div class="topline"><span>Catatan dapur • Edisi belajar</span><span class="pill">Kelas X Kuliner</span></div>
+   <header class="hero">
+    <div class="kicker">LET'S LEARN & CREATE</div>
+    <h1>VEGGIE<br>BOOK!</h1>
+    <div class="subtitle">Mengenal Macam-Macam Potongan Sayuran</div>
+    <div class="hero-art" aria-label="Ilustrasi sayuran dan panci">
+      <span class="veggie v1">🍅</span><span class="veggie v2">🥕</span>
+      <span class="veggie v3">🫑</span><span class="veggie v4">🥒</span><span class="veggie v5">🍄</span>
+      <div class="pot"><span>YUM!</span></div>
+    </div>
+    <div class="hero-note">Potong rapi, masak lebih menarik! ✦</div>
+   </header>
+
+   <nav aria-label="Navigasi utama">
+    <button class="active" data-target="awal">Beranda</button>
+    <button data-target="materi">Materi</button>
+    <button data-target="latihan">Coba Yuk!</button>
+    <button data-target="kuis">Kuis 5 Soal</button>
+   </nav>
+
+   <section id="awal">
+    <div class="section-head"><h2>Halo, calon chef! 👩‍🍳</h2></div>
+    <div class="intro">
+     <strong>Selamat datang di VeggieBook!</strong> Di sini kamu akan mengenal berbagai bentuk potongan sayuran yang sering digunakan dalam pengolahan makanan.
+     <br><br>
+     Setelah belajar, kamu diharapkan mampu <strong>menyebutkan nama potongan, mengenali bentuknya, dan membedakan karakteristiknya.</strong>
+     Pelajari satu per satu, amati ilustrasinya, lalu kerjakan kuis di bagian akhir.
+    </div>
+   </section>
+
+   <section id="materi">
+    <div class="section-head"><h2>Kenalan dengan potongan sayur</h2><p>6 jenis dasar</p></div>
+    <div class="grid">
+     <article class="card">
+      <div class="art">🥕</div><h3>1. Julienne</h3>
+      <p>Potongan berbentuk batang panjang dan tipis, menyerupai korek api. Umumnya digunakan pada wortel atau kentang.</p>
+      <span class="tag">Batang tipis</span>
+     </article>
+     <article class="card">
+      <div class="art">🟧</div><h3>2. Brunoise</h3>
+      <p>Potongan berbentuk kubus kecil. Biasanya dibuat dari sayuran yang dipotong tipis memanjang terlebih dahulu.</p>
+      <span class="tag">Kubus kecil</span>
+     </article>
+     <article class="card">
+      <div class="art">🥒</div><h3>3. Batonnet</h3>
+      <p>Potongan berbentuk batang seperti balok kecil, ukurannya lebih tebal daripada julienne.</p>
+      <span class="tag">Batang tebal</span>
+     </article>
+     <article class="card">
+      <div class="art">🧊</div><h3>4. Dice</h3>
+      <p>Potongan berbentuk kubus. Ukurannya dapat disesuaikan dengan kebutuhan hidangan.</p>
+      <span class="tag">Bentuk kubus</span>
+     </article>
+     <article class="card">
+      <div class="art">🥬</div><h3>5. Chiffonade</h3>
+      <p>Potongan berupa irisan sangat tipis dan memanjang, biasanya untuk sayuran berdaun seperti bayam atau selada.</p>
+      <span class="tag">Irisan daun</span>
+     </article>
+     <article class="card">
+      <div class="art">🥔</div><h3>6. Paysanne</h3>
+      <p>Potongan tipis dan pipih dengan bentuk sederhana, misalnya persegi, segitiga, atau lingkaran mengikuti bentuk sayuran.</p>
+      <span class="tag">Tipis dan pipih</span>
+     </article>
+    </div>
+    <div class="tip"><b>Ingat!</b> Bentuk dan ukuran potongan dapat memengaruhi tampilan hidangan serta keseragaman kematangan. Pilih potongan sesuai kebutuhan resep dan arahan guru.</div>
+   </section>
+
+   <section id="latihan">
+    <div class="section-head"><h2>Coba cocokkan! ✨</h2><p>Latihan singkat</p></div>
+    <div class="activity">
+     <h3>Pasangkan nama dengan cirinya</h3>
+     <p class="small">Pilih satu nama potongan, lalu pilih deskripsi yang sesuai.</p>
+     <div class="match-row" id="names">
+      <button data-name="Julienne">Julienne</button><button data-name="Brunoise">Brunoise</button><button data-name="Chiffonade">Chiffonade</button>
+     </div>
+     <div class="match-row" id="descriptions">
+      <button data-desc="Brunoise">Kubus kecil</button><button data-desc="Chiffonade">Irisan tipis daun</button><button data-desc="Julienne">Batang tipis seperti korek api</button>
+     </div>
+     <div id="matchFeedback" aria-live="polite">Pilih nama potongan terlebih dahulu.</div>
+    </div>
+   </section>
+
+   <section id="kuis">
+    <div class="section-head"><h2>Mini quiz time! 📝</h2><p>5 pertanyaan</p></div>
+    <div class="quiz-wrap">
+     <div class="quiz-top"><strong id="quizCount">Soal 1 dari 5</strong><span class="pill" id="quizPoints">Skor maksimal 100</span></div>
+     <div class="progress"><span id="progressBar"></span></div>
+     <div id="quizArea">
+      <div class="question" id="questionText"></div>
+      <div class="answers" id="answerList"></div>
+      <div class="quiz-actions">
+       <span class="small" id="answerStatus">Pilih satu jawaban.</span>
+       <button class="btn primary" id="nextBtn" disabled>Berikutnya →</button>
+      </div>
+     </div>
+     <div class="result" id="resultPanel" aria-live="polite">
+      <div>HASIL BELAJARMU</div><div class="score" id="scoreText">0/100</div>
+      <h3 id="resultTitle">Bagus!</h3><p id="resultMessage"></p>
+      <div class="review" id="reviewList"></div>
+      <button class="btn primary" id="restartBtn" style="margin-top:18px">Ulangi kuis</button>
+     </div>
+    </div>
+   </section>
+   <footer>VeggieBook • Media belajar interaktif Tata Boga • Belajar sedikit demi sedikit, hasilnya jadi hebat!</footer>
+  </div>
+ </main>
+</div>
+<script>
+const navButtons=document.querySelectorAll('nav button');
+navButtons.forEach(btn=>btn.addEventListener('click',()=>{
+ document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth'});
+ navButtons.forEach(b=>b.classList.toggle('active',b===btn));
+}));
+
+// Aktivitas mencocokkan
+let chosenName=null;
+const matchFeedback=document.getElementById('matchFeedback');
+document.querySelectorAll('[data-name]').forEach(btn=>btn.addEventListener('click',()=>{
+ chosenName=btn.dataset.name;
+ document.querySelectorAll('[data-name]').forEach(b=>b.classList.toggle('selected',b===btn));
+ matchFeedback.textContent='Sekarang pilih ciri yang menurutmu cocok dengan '+chosenName+'.';
+}));
+document.querySelectorAll('[data-desc]').forEach(btn=>btn.addEventListener('click',()=>{
+ if(!chosenName){matchFeedback.textContent='Pilih nama potongan terlebih dahulu.';return;}
+ const ok=btn.dataset.desc===chosenName;
+ btn.classList.remove('correct','wrong');btn.classList.add(ok?'correct':'wrong');
+ matchFeedback.textContent=ok?'Tepat sekali! '+chosenName+' cocok dengan deskripsi tersebut.':'Belum cocok. Coba amati kembali ciri setiap potongan.';
+ if(ok){
+  document.querySelectorAll('[data-name]').forEach(b=>{if(b.dataset.name===chosenName)b.disabled=true;});
+  chosenName=null;
+  document.querySelectorAll('[data-name]').forEach(b=>b.classList.remove('selected'));
+ }
+}));
+
+// Kuis 5 soal, hasil ditampilkan setelah seluruh jawaban dikirim.
+const questions=[
+ {q:'Potongan sayuran berbentuk batang panjang dan tipis seperti korek api disebut …',a:['Dice','Julienne','Brunoise','Paysanne'],c:1,why:'Julienne berbentuk batang panjang dan tipis seperti korek api.'},
+ {q:'Potongan berbentuk kubus kecil dikenal dengan nama …',a:['Brunoise','Chiffonade','Batonnet','Julienne'],c:0,why:'Brunoise merupakan potongan berbentuk kubus kecil.'},
+ {q:'Potongan batang yang lebih tebal daripada julienne adalah …',a:['Chiffonade','Paysanne','Batonnet','Brunoise'],c:2,why:'Batonnet berbentuk batang atau balok kecil yang lebih tebal daripada julienne.'},
+ {q:'Teknik potongan yang biasa digunakan untuk mengiris tipis sayuran berdaun adalah …',a:['Dice','Chiffonade','Batonnet','Brunoise'],c:1,why:'Chiffonade menghasilkan irisan tipis memanjang dari sayuran berdaun.'},
+ {q:'Ciri utama potongan paysanne adalah …',a:['Batang panjang dan tipis','Kubus kecil seragam','Irisan tipis dan pipih mengikuti bentuk sayuran','Batang tebal seperti balok'],c:2,why:'Paysanne berupa potongan tipis dan pipih dengan bentuk sederhana mengikuti bentuk sayuran.'}
+];
+let current=0,answers=Array(questions.length).fill(null);
+const questionText=document.getElementById('questionText'),answerList=document.getElementById('answerList');
+const nextBtn=document.getElementById('nextBtn'),statusText=document.getElementById('answerStatus');
+function renderQuestion(){
+ const item=questions[current];
+ document.getElementById('quizCount').textContent=`Soal ${current+1} dari ${questions.length}`;
+ document.getElementById('progressBar').style.width=`${(current/questions.length)*100}%`;
+ questionText.textContent=item.q;answerList.innerHTML='';
+ item.a.forEach((label,i)=>{
+  const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+label;
+  b.addEventListener('click',()=>{
+   answers[current]=i;
+   [...answerList.children].forEach(x=>x.classList.remove('chosen'));
+   b.classList.add('chosen');nextBtn.disabled=false;statusText.textContent='Jawaban dipilih.';
+  });
+  answerList.appendChild(b);
+ });
+ nextBtn.disabled=answers[current]===null;
+ if(answers[current]!==null)answerList.children[answers[current]].classList.add('chosen');
+ nextBtn.textContent=current===questions.length-1?'Lihat hasil akhir':'Berikutnya →';
+ statusText.textContent='Pilih satu jawaban.';
+}
+function showResult(){
+ let score=0;questions.forEach((q,i)=>{if(answers[i]===q.c)score+=20;});
+ document.getElementById('quizArea').classList.add('hidden');
+ document.getElementById('resultPanel').style.display='block';
+ document.getElementById('progressBar').style.width='100%';
+ document.getElementById('scoreText').textContent=score+'/100';
+ document.getElementById('resultTitle').textContent=score===100?'Sempurna! 🌟':score>=60?'Kerja bagus! 🌱':'Tetap semangat! 🌼';
+ document.getElementById('resultMessage').textContent=score>=80?'Kamu sudah mengenali macam-macam potongan sayuran dengan baik.':score>=60?'Sebagian besar sudah kamu kuasai. Baca kembali pembahasan untuk memperkuat pemahaman.':'Yuk, pelajari kembali materi lalu coba kuis sekali lagi. Kamu pasti bisa!';
+ const list=document.getElementById('reviewList');list.innerHTML='';
+ questions.forEach((q,i)=>{
+  const div=document.createElement('div');div.className='review-item';
+  div.innerHTML=`<strong>Soal ${i+1} — ${answers[i]===q.c?'Benar ✓':'Belum tepat'}</strong><br>Jawabanmu: ${q.a[answers[i]]}<br>Jawaban benar: ${q.a[q.c]}<br>${q.why}`;
+  list.appendChild(div);
+ });
+}
+nextBtn.addEventListener('click',()=>{
+ if(answers[current]===null)return;
+ if(current<questions.length-1){current++;renderQuestion();}else showResult();
+});
+document.getElementById('restartBtn').addEventListener('click',()=>{
+ current=0;answers=Array(questions.length).fill(null);
+ document.getElementById('resultPanel').style.display='none';
+ document.getElementById('quizArea').classList.remove('hidden');renderQuestion();
+});
+renderQuestion();
+</script>
+</body>
+</html>
